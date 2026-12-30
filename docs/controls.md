@@ -42,7 +42,7 @@ To copy shell, Claude Code, Codex or other CLI output, drag across the text and 
 
 Terminal URLs open through normal browser links, with Cmd/Ctrl/Shift-click modifiers preserved. Your browser decides whether to use a tab or a window; installed app windows may open links in a separate browser window.
 
-Paste files into the terminal with Cmd+V / Ctrl+V or the browser’s Paste action, or choose **📎 Attach files** for one or more files of any type (25 MB per file). Drag-and-drop still works. File paths are escaped and inserted without pressing Enter; add instructions before sending. Plain text paste works as before.
+Paste files into the terminal with Cmd+V / Ctrl+V or the browser’s Paste action, or choose **📎 Attach files** for one or more files of any type (25 MB per file). Drag-and-drop still works. File paths are escaped and inserted without pressing Enter; add instructions before sending. Plain text pastes with the same keys. On Windows and Linux, Ctrl+V always pastes from your own computer’s clipboard and is not sent to the program as `^V`. Use Ctrl+V rather than Ctrl+Shift+V for pictures: browsers paste only text with Ctrl+Shift+V.
 
 In `/lite`, pasting files into the reply box or choosing **Attach files** keeps the paths in your draft until you tap **Send**. If your phone does not offer file paste, use **Attach files** to open its file picker. Files stay on the office machine in the worker’s private drop folder and are removed when that worker is removed.
 

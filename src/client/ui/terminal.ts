@@ -15,7 +15,7 @@ import type { ServerMsg, WorkerInfo } from '../../shared/protocol';
 import { isAsleep } from '../../shared/status';
 import { findLine } from '../../shared/search';
 import { engineLabel, providerUsageNote, providerUsageState, providerWaitingLabel, resolvedProvider } from './provider';
-import { naturalKey } from './termkeys';
+import { isPasteKey, naturalKey } from './termkeys';
 import { termTabs } from './termtabs';
 import { dictateField, dictation } from './dictate';
 
@@ -386,6 +386,8 @@ export function openTerminal(net: Net, workerId: string, onChanges?: () => void,
         return false;
       }
     }
+    // Left to the browser, which pastes: files go to terminal-files.ts, text to xterm.
+    if (isPasteKey(e)) return false;
     // ⌘⌫, Ctrl+⌫, Shift+Enter and friends edit the prompt the way your own terminal does (termkeys.ts).
     const natural = e.type === 'keydown' && !e.isComposing ? naturalKey(e) : undefined;
     if (natural !== undefined) {

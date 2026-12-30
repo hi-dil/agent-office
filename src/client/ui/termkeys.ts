@@ -5,6 +5,16 @@ export type TermKey = Pick<KeyboardEvent, 'key' | 'ctrlKey' | 'altKey' | 'shiftK
 export const IS_MAC = typeof navigator !== 'undefined' && /Mac|iPhone|iPad|iPod/.test(navigator.platform);
 
 /**
+ * Whether a key is Ctrl+V on Windows or Linux. xterm would send it as ^V and cancel the browser's
+ * paste, so a copied picture never reached the office; ⌘V on a Mac, where Ctrl+V stays ^V, isn't
+ * affected. By the key's place too, for keyboards where V types a letter outside ASCII (м).
+ */
+export function isPasteKey(e: TermKey & Pick<KeyboardEvent, 'code'>, mac = IS_MAC): boolean {
+  if (mac || !e.ctrlKey || e.altKey || e.shiftKey || e.metaKey) return false;
+  return e.key.toLowerCase() === 'v' || (e.code === 'KeyV' && !/^[ -~]$/.test(e.key));
+}
+
+/**
  * The editing keys people expect from their own terminal ("Natural Text Editing" in iTerm2, and
  * what VS Code's terminal sends), which xterm.js leaves out: it sends a plain backspace for ⌘⌫ and
  * Ctrl+⌫, a plain Enter for Shift+Enter, and nothing at all for ⌘← / ⌘→. Returns the bytes to send

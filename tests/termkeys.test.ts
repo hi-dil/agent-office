@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { naturalKey, type TermKey } from '../src/client/ui/termkeys.js';
+import { isPasteKey, naturalKey, type TermKey } from '../src/client/ui/termkeys.js';
 
 const key = (k: string, mods: Partial<Omit<TermKey, 'key'>> = {}): TermKey => ({ key: k, ctrlKey: false, altKey: false, shiftKey: false, metaKey: false, ...mods });
 
@@ -39,4 +39,15 @@ test('ordinary keys are left to xterm', () => {
     assert.equal(naturalKey(key(k, { metaKey: true }), true), undefined);
     assert.equal(naturalKey(key(k, { ctrlKey: true }), false), undefined);
   }
+});
+
+test('Ctrl+V is left to the browser to paste on Windows and Linux, and stays ^V on a Mac', () => {
+  const v = (k: string, mods: Partial<Omit<TermKey, 'key'>> = {}, code = 'KeyV') => ({ ...key(k, mods), code });
+  assert.equal(isPasteKey(v('v', { ctrlKey: true }), false), true);
+  assert.equal(isPasteKey(v('V', { ctrlKey: true }), false), true, 'with Caps Lock on');
+  assert.equal(isPasteKey(v('м', { ctrlKey: true }), false), true, 'on a Russian keyboard');
+  assert.equal(isPasteKey(v('k', { ctrlKey: true }), false), false, 'where another letter sits on V, as on Dvorak');
+  assert.equal(isPasteKey(v('v', { ctrlKey: true }), true), false);
+  assert.equal(isPasteKey(v('v'), false), false);
+  assert.equal(isPasteKey(v('v', { ctrlKey: true, altKey: true }), false), false, 'AltGr');
 });
